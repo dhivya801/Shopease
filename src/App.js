@@ -1,17 +1,18 @@
-import logo from './logo.svg';
-import react from 'react'
-import './App.css';
+//import logo from './logo.svg';
+//import react from 'react'
+//import './App.css';
 
-import React from 'react';
 //import UserList from "./UserList";
-import { useEffect, useState } from "react";
+
 //import axios from "axios";
 //import Dashboard from "./Dashboard";
-import axios from "axios";
-import StudentList from './StudentList'
-import {Paper, Container, TextField, Button, Typography, Box, CircularProgress, Stack } from "@mui/material";
-
-
+//import axios from "axios";
+//import StudentList from './StudentList'
+//import {Paper, Container, TextField, Button, Typography, Box, CircularProgress, Stack } from "@mui/material";
+//import Counter2 from './Counter2';
+//import OrderTracking from './OrderTracking';
+//import Register from './Register'
+//import DataSharing from './DataSharing'
 
 //import Parent from "./Parent";
 //import EmployeePage from "./EmployeePage";
@@ -191,8 +192,8 @@ import Home_Task from './Task/Home_Task';*/
 }*/
 
 
-function App(){
- const [students, setStudents] = useState([]);
+//function App(){
+  /*const [students, setStudents] = useState([]);
   const [loading, setLoading] = useState(true);
   const [name, setName] = useState("");
   const [username, setUsername] = useState("");
@@ -217,7 +218,7 @@ function App(){
       address: address.trim() ? { suite: address } : null
     }]);
     setName(""); setUsername(""); setEmail(""); setAddress("");
-  };
+  };*/
 
  
   /*const [products, setProducts] = useState([]);
@@ -251,15 +252,15 @@ function App(){
     axios.get("http://localhost:5000/weather")
     .then((res)=>console.log(res.data))
   },[])*/
-  return(
-    <div>
-      <Container maxWidth="sm" sx={{ py: 4 }}>
+    
+
+      {/*<Container maxWidth="sm" sx={{ py: 4 }}>
   <Typography variant="h4" gutterBottom align="center" fontWeight="bold" color="primary">Student Card</Typography>
   
   <Paper elevation={3} sx={{ mb: 4, p: 3, borderRadius: 2 }} component="form" onSubmit={handleAddStudent}>
     <Stack spacing={2}>
       <Paper variant="outlined" sx={{ p: 1, display: "flex", alignItems: "center" }}>
-        <input placeholder="Name" value={name} onChange={e => setName(e.target.value)} style={{ width: "100%", border: "none", outline: "none", padding: "8px" }} />
+        <input  placeholder="Name" value={name} onChange={e => setName(e.target.value)} style={{ width: "100%", border: "none", outline: "none", padding: "8px" }} />
       </Paper>
       <Paper variant="outlined" sx={{ p: 1, display: "flex", alignItems: "center" }}>
         <input placeholder="Username" value={username} onChange={e => setUsername(e.target.value)} style={{ width: "100%", border: "none", outline: "none", padding: "8px" }} />
@@ -279,7 +280,7 @@ function App(){
       <CircularProgress size={28} /> <Typography color="text.secondary">Loading data from API...</Typography>
     </Box>
   ) : <StudentList students={students} />}
-</Container>
+</Container>*/}
 
   
     
@@ -313,6 +314,7 @@ function App(){
      <TextField helperText='Username is required' variant='outlined' label='username' onChange={(e)=>console.log(e.target.value)}/><br />
      
      <TextField  type='password' helperText='Password is required' variant='outlined' label='password'/>
+     
      <Button variant="contained">Sign Up</Button>*/}
      {/* <Count/>*/}
      {/*<GetData/>*/}
@@ -321,8 +323,202 @@ function App(){
      {/*<EliteTask3/>*/}
      {/*</div>
      </Paper>*/}
-    </div>
-   
-  );
+    {/*} <Counter2 />*/}
+     {/*<OrderTracking/>*/}
+     {/*<Register/>*/}
+     {/*<DataSharing/>*/}
+ 
+
+
+import React, { useState } from 'react';
+
+import {
+    AppBar,
+    Toolbar,
+    Typography,
+    Button,
+    Box,
+    Container,
+    ThemeProvider,
+    CssBaseline,
+    createTheme
+} from '@mui/material';
+
+import StorefrontIcon from '@mui/icons-material/Storefront';
+import AdminPanelSettingsIcon from '@mui/icons-material/AdminPanelSettings';
+import LocalShippingIcon from '@mui/icons-material/LocalShipping';
+import ShoppingBagIcon from '@mui/icons-material/ShoppingBag';
+
+import AdminDashboard from './AdminDashboard';
+import UserDashboard from './UserDashboard';
+import OrderTracking from './OrderTracking';
+
+import './App.css';
+
+const theme = createTheme({
+    palette: {
+        primary: {
+            main: '#087f8c',
+            dark: '#06636d',
+            contrastText: '#ffffff'
+        },
+        secondary: {
+            main: '#f0a33a'
+        },
+        background: {
+            default: '#f5f7fa',
+            paper: '#ffffff'
+        },
+        text: {
+            primary: '#182b3a',
+            secondary: '#687987'
+        }
+    },
+    typography: {
+        fontFamily: '"Inter", "Roboto", "Arial", sans-serif',
+        button: {
+            textTransform: 'none',
+            fontWeight: 600
+        }
+    },
+    shape: {
+        borderRadius: 12
+    },
+    components: {
+        MuiButton: {
+            styleOverrides: {
+                root: {
+                    borderRadius: 9,
+                    padding: '10px 20px',
+                    boxShadow: 'none'
+                },
+                contained: {
+                    boxShadow: 'none',
+                    '&:hover': {
+                        boxShadow: 'none'
+                    }
+                }
+            }
+        },
+        MuiTextField: {
+            defaultProps: {
+                size: 'small'
+            }
+        },
+        MuiCard: {
+            styleOverrides: {
+                root: {
+                    borderRadius: 14,
+                    boxShadow: '0 3px 15px rgba(25, 45, 65, 0.06)'
+                }
+            }
+        }
+    }
+});
+
+function App() {
+
+    const [page, setPage] = useState('user');
+    const [orderId, setOrderId] = useState('');
+
+    return (
+        <ThemeProvider theme={theme}>
+            <CssBaseline />
+
+            <Box className="app">
+
+                <AppBar position="sticky" className="navbar" elevation={0}>
+                    <Container maxWidth="xl">
+                        <Toolbar className="toolbar" disableGutters>
+
+                            <Box
+                                className="brand"
+                                onClick={() => setPage('user')}
+                            >
+                                <Box className="brand-icon">
+                                    <StorefrontIcon />
+                                </Box>
+
+                                <Box>
+                                    <Typography variant="h5" fontWeight="800">
+                                        ShopEase
+                                    </Typography>
+
+                                    <Typography className="brand-subtitle">
+                                        SHOP SMARTER
+                                    </Typography>
+                                </Box>
+                            </Box>
+
+                            <Box className="nav-links">
+
+                                <Button
+                                    className={page === 'user' ? 'nav-active' : 'nav-button'}
+                                    startIcon={<ShoppingBagIcon />}
+                                    onClick={() => setPage('user')}
+                                >
+                                    Shop
+                                </Button>
+
+                                <Button
+                                    className={page === 'tracking' ? 'nav-active' : 'nav-button'}
+                                    startIcon={<LocalShippingIcon />}
+                                    onClick={() => setPage('tracking')}
+                                >
+                                    Track Order
+                                </Button>
+
+                                <Button
+                                    className={page === 'admin' ? 'nav-active' : 'nav-button'}
+                                    startIcon={<AdminPanelSettingsIcon />}
+                                    onClick={() => setPage('admin')}
+                                >
+                                    Admin
+                                </Button>
+
+                            </Box>
+
+                        </Toolbar>
+                    </Container>
+                </AppBar>
+
+                <Box className="main-content">
+
+                    {page === 'admin' && (
+                        <AdminDashboard />
+                    )}
+
+                    {page === 'user' && (
+                        <UserDashboard
+                            setPage={setPage}
+                            setOrderId={setOrderId}
+                        />
+                    )}
+
+                    {page === 'tracking' && (
+                        <OrderTracking orderId={orderId} />
+                    )}
+
+                </Box>
+
+                <Box className="footer">
+                    <Container maxWidth="xl">
+                        <Box className="footer-content">
+                            <Typography fontWeight="bold">
+                                <StorefrontIcon sx={{ verticalAlign: 'middle', mr: 1 }} />
+                                ShopEase
+                            </Typography>
+
+                            <Typography variant="body2">
+                                © 2026 ShopEase. Your everyday shopping destination.
+                            </Typography>
+                        </Box>
+                    </Container>
+                </Box>
+
+            </Box>
+        </ThemeProvider>
+    );
 }
+
 export default App;
