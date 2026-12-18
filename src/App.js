@@ -1,3 +1,288 @@
+/*import React from 'react';
+import {
+  BrowserRouter as Router,
+  Routes,
+  Route,
+  Link,
+  useLocation,
+} from 'react-router-dom';
+import {
+  AppBar,
+  Toolbar,
+  Typography,
+  Button,
+  Container,
+  Box,
+} from '@mui/material';
+import {
+  AdminPanelSettings as AdminIcon,
+  Person as UserIcon,
+  ReceiptLong as ExpenseIcon,
+} from '@mui/icons-material';
+import AdminDashboard2 from './AdminDashboard2';
+import UserDashboard2 from './UserDashboard2';
+
+function Header() {
+  const location = useLocation();
+
+  return (
+    <AppBar position="static" sx={{ mb: 4 }}>
+      <Container maxWidth="lg">
+        <Toolbar disableGutters sx={{ justifyContent: 'space-between' }}>
+          <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5 }}>
+            <ExpenseIcon fontSize="large" />
+            <Typography variant="h5" fontWeight="bold">
+              Expense Tracker
+            </Typography>
+          </Box>
+
+          <Box sx={{ display: 'flex', gap: 2 }}>
+            <Button
+              component={Link}
+              to="/"
+              color="inherit"
+              variant={location.pathname === '/' ? 'outlined' : 'text'}
+              startIcon={<AdminIcon />}
+              sx={{
+                borderColor: 'white',
+                fontWeight: 'bold',
+              }}
+            >
+              Admin
+            </Button>
+
+            <Button
+              component={Link}
+              to="/user"
+              color="inherit"
+              variant={location.pathname === '/user' ? 'outlined' : 'text'}
+              startIcon={<UserIcon />}
+              sx={{
+                borderColor: 'white',
+                fontWeight: 'bold',
+              }}
+            >
+              User
+            </Button>
+          </Box>
+        </Toolbar>
+      </Container>
+    </AppBar>
+  );
+}
+
+export default function App() {
+  return (
+    <Router>
+      <Header />
+      <Container maxWidth="lg" sx={{ pb: 4 }}>
+        <Routes>
+          <Route path="/" element={<AdminDashboard2 />} />
+          <Route path="/user" element={<UserDashboard2 />} />
+        </Routes>
+      </Container>
+    </Router>
+  );
+}
+
+*/
+
+
+import React, { useState } from 'react';
+
+import {
+    Typography,
+    Button,
+    Box,
+    Container,
+    ThemeProvider,
+    CssBaseline,
+    createTheme
+} from '@mui/material';
+
+import StorefrontIcon from '@mui/icons-material/Storefront';
+import AdminPanelSettingsIcon from '@mui/icons-material/AdminPanelSettings';
+import LocalShippingIcon from '@mui/icons-material/LocalShipping';
+import ShoppingBagIcon from '@mui/icons-material/ShoppingBag';
+import SearchIcon from '@mui/icons-material/Search';
+
+import AdminDashboard from './AdminDashboard';
+import UserDashboard from './UserDashboard';
+import OrderTracking from './OrderTracking';
+
+
+import './App.css';
+import './Shop.css';
+
+const theme = createTheme({
+    palette: {
+        primary: {
+            main: '#087f8c',
+            dark: '#06636d',
+            contrastText: '#ffffff'
+        },
+        secondary: {
+            main: '#f0a33a'
+        },
+        background: {
+            default: '#f5f7fa',
+            paper: '#ffffff'
+        },
+        text: {
+            primary: '#182b3a',
+            secondary: '#687987'
+        }
+    },
+    typography: {
+        fontFamily: '"Inter", "Roboto", "Arial", sans-serif',
+        button: {
+            textTransform: 'none',
+            fontWeight: 600
+        }
+    },
+    shape: {
+        borderRadius: 12
+    },
+    components: {
+        MuiButton: {
+            styleOverrides: {
+                root: {
+                    borderRadius: 9,
+                    padding: '10px 20px',
+                    boxShadow: 'none'
+                },
+                contained: {
+                    boxShadow: 'none',
+                    '&:hover': {
+                        boxShadow: 'none'
+                    }
+                }
+            }
+        },
+        MuiTextField: {
+            defaultProps: {
+                size: 'small'
+            }
+        },
+        MuiCard: {
+            styleOverrides: {
+                root: {
+                    borderRadius: 14,
+                    boxShadow: '0 3px 15px rgba(25, 45, 65, 0.06)'
+                }
+            }
+        }
+    }
+});
+
+function App() {
+
+    const [page, setPage] = useState('user');
+    const [orderId, setOrderId] = useState('');
+    const [search, setSearch] = useState('');
+
+    return (
+        <ThemeProvider theme={theme}>
+            <CssBaseline />
+
+            <Box className="app">
+
+                <header className="se-header">
+                    <div className="se-header-inner">
+
+                        <button type="button" className="se-logo" onClick={() => setPage('user')}>
+                            <StorefrontIcon />
+                            ShopEase
+                        </button>
+
+                        <form
+                            className="se-search"
+                            onSubmit={(e) => {
+                                e.preventDefault();
+                                setPage('user');
+                            }}
+                        >
+                            <input
+                                aria-label="Search products"
+                                placeholder="Search for products and categories"
+                                value={search}
+                                onChange={(e) => {
+                                    setSearch(e.target.value);
+                                    setPage('user');
+                                }}
+                            />
+                            <button type="submit" aria-label="Search">
+                                <SearchIcon />
+                            </button>
+                        </form>
+
+                        <nav className="se-nav">
+                            {[
+                                ['user', 'Shop', <ShoppingBagIcon />],
+                                ['tracking', 'Track Order', <LocalShippingIcon />],
+                                ['admin', 'Admin', <AdminPanelSettingsIcon />]
+                            ].map(([key, label, icon]) => (
+                                <button
+                                    type="button"
+                                    key={key}
+                                    aria-label={label}
+                                    className={page === key ? 'active' : ''}
+                                    onClick={() => setPage(key)}
+                                >
+                                    {icon}
+                                    <span>{label}</span>
+                                </button>
+                            ))}
+                        </nav>
+
+                    </div>
+                </header>
+
+                <Box className="main-content">
+
+                    {page === 'admin' && (
+                        <AdminDashboard />
+                    )}
+
+                    {page === 'user' && (
+                        <UserDashboard
+                            setPage={setPage}
+                            setOrderId={setOrderId}
+                            search={search}
+                            setSearch={setSearch}
+                        />
+                    )}
+
+                    {page === 'tracking' && (
+                        <OrderTracking orderId={orderId} />
+                    )}
+
+                </Box>
+
+                <Box className="footer">
+                    <Container maxWidth="xl">
+                        <Box className="footer-content">
+                            <Typography fontWeight="bold">
+                                <StorefrontIcon sx={{ verticalAlign: 'middle', mr: 1 }} />
+                                ShopEase
+                            </Typography>
+
+                            <Typography variant="body2">
+                                © 2026 ShopEase. Your everyday shopping destination.
+                            </Typography>
+                        </Box>
+                    </Container>
+                </Box>
+
+            </Box>
+        </ThemeProvider>
+    );
+}
+
+export default App;
+
+
+
 //import logo from './logo.svg';
 //import react from 'react'
 //import './App.css';
@@ -328,197 +613,3 @@ import Home_Task from './Task/Home_Task';*/
      {/*<Register/>*/}
      {/*<DataSharing/>*/}
  
-
-
-import React, { useState } from 'react';
-
-import {
-    AppBar,
-    Toolbar,
-    Typography,
-    Button,
-    Box,
-    Container,
-    ThemeProvider,
-    CssBaseline,
-    createTheme
-} from '@mui/material';
-
-import StorefrontIcon from '@mui/icons-material/Storefront';
-import AdminPanelSettingsIcon from '@mui/icons-material/AdminPanelSettings';
-import LocalShippingIcon from '@mui/icons-material/LocalShipping';
-import ShoppingBagIcon from '@mui/icons-material/ShoppingBag';
-
-import AdminDashboard from './AdminDashboard';
-import UserDashboard from './UserDashboard';
-import OrderTracking from './OrderTracking';
-
-import './App.css';
-
-const theme = createTheme({
-    palette: {
-        primary: {
-            main: '#087f8c',
-            dark: '#06636d',
-            contrastText: '#ffffff'
-        },
-        secondary: {
-            main: '#f0a33a'
-        },
-        background: {
-            default: '#f5f7fa',
-            paper: '#ffffff'
-        },
-        text: {
-            primary: '#182b3a',
-            secondary: '#687987'
-        }
-    },
-    typography: {
-        fontFamily: '"Inter", "Roboto", "Arial", sans-serif',
-        button: {
-            textTransform: 'none',
-            fontWeight: 600
-        }
-    },
-    shape: {
-        borderRadius: 12
-    },
-    components: {
-        MuiButton: {
-            styleOverrides: {
-                root: {
-                    borderRadius: 9,
-                    padding: '10px 20px',
-                    boxShadow: 'none'
-                },
-                contained: {
-                    boxShadow: 'none',
-                    '&:hover': {
-                        boxShadow: 'none'
-                    }
-                }
-            }
-        },
-        MuiTextField: {
-            defaultProps: {
-                size: 'small'
-            }
-        },
-        MuiCard: {
-            styleOverrides: {
-                root: {
-                    borderRadius: 14,
-                    boxShadow: '0 3px 15px rgba(25, 45, 65, 0.06)'
-                }
-            }
-        }
-    }
-});
-
-function App() {
-
-    const [page, setPage] = useState('user');
-    const [orderId, setOrderId] = useState('');
-
-    return (
-        <ThemeProvider theme={theme}>
-            <CssBaseline />
-
-            <Box className="app">
-
-                <AppBar position="sticky" className="navbar" elevation={0}>
-                    <Container maxWidth="xl">
-                        <Toolbar className="toolbar" disableGutters>
-
-                            <Box
-                                className="brand"
-                                onClick={() => setPage('user')}
-                            >
-                                <Box className="brand-icon">
-                                    <StorefrontIcon />
-                                </Box>
-
-                                <Box>
-                                    <Typography variant="h5" fontWeight="800">
-                                        ShopEase
-                                    </Typography>
-
-                                    <Typography className="brand-subtitle">
-                                        SHOP SMARTER
-                                    </Typography>
-                                </Box>
-                            </Box>
-
-                            <Box className="nav-links">
-
-                                <Button
-                                    className={page === 'user' ? 'nav-active' : 'nav-button'}
-                                    startIcon={<ShoppingBagIcon />}
-                                    onClick={() => setPage('user')}
-                                >
-                                    Shop
-                                </Button>
-
-                                <Button
-                                    className={page === 'tracking' ? 'nav-active' : 'nav-button'}
-                                    startIcon={<LocalShippingIcon />}
-                                    onClick={() => setPage('tracking')}
-                                >
-                                    Track Order
-                                </Button>
-
-                                <Button
-                                    className={page === 'admin' ? 'nav-active' : 'nav-button'}
-                                    startIcon={<AdminPanelSettingsIcon />}
-                                    onClick={() => setPage('admin')}
-                                >
-                                    Admin
-                                </Button>
-
-                            </Box>
-
-                        </Toolbar>
-                    </Container>
-                </AppBar>
-
-                <Box className="main-content">
-
-                    {page === 'admin' && (
-                        <AdminDashboard />
-                    )}
-
-                    {page === 'user' && (
-                        <UserDashboard
-                            setPage={setPage}
-                            setOrderId={setOrderId}
-                        />
-                    )}
-
-                    {page === 'tracking' && (
-                        <OrderTracking orderId={orderId} />
-                    )}
-
-                </Box>
-
-                <Box className="footer">
-                    <Container maxWidth="xl">
-                        <Box className="footer-content">
-                            <Typography fontWeight="bold">
-                                <StorefrontIcon sx={{ verticalAlign: 'middle', mr: 1 }} />
-                                ShopEase
-                            </Typography>
-
-                            <Typography variant="body2">
-                                © 2026 ShopEase. Your everyday shopping destination.
-                            </Typography>
-                        </Box>
-                    </Container>
-                </Box>
-
-            </Box>
-        </ThemeProvider>
-    );
-}
-
-export default App;

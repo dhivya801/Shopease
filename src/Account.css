@@ -1,0 +1,102 @@
+/* Shared: status badges, tables, buttons */
+.ad, .tk { background: #eaeded; min-height: 80vh; color: #0f1111; }
+.badge { display: inline-block; padding: 3px 10px; border-radius: 12px; font-size: 12px; font-weight: 700; white-space: nowrap; }
+.badge.info { background: #e3f0fd; color: #0b5cad; }
+.badge.warn { background: #fff4d6; color: #8a5a00; }
+.badge.ok { background: #e1f5ea; color: #067d62; }
+.badge.bad { background: #fde8e6; color: #b12704; }
+.btn { border: 1px solid #d5d9d9; background: #fff; border-radius: 8px; padding: 7px 14px; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; }
+.btn:hover { background: #f7fafa; }
+.btn.primary { background: #ffd814; border-color: #fcd200; }
+.btn.primary:hover { background: #f7ca00; }
+.btn.danger { color: #b12704; }
+.panel { background: #fff; border-radius: 6px; padding: 16px; }
+.panel h2 { margin: 0 0 12px; font-size: 18px; }
+.empty { text-align: center; color: #666; padding: 32px 10px; }
+
+/* Admin shell */
+.ad { display: grid; grid-template-columns: 220px minmax(0, 1fr); }
+.ad-side { background: #232f3e; color: #fff; padding: 16px 0; position: sticky; top: 56px; align-self: start; min-height: calc(100vh - 56px); }
+.ad-side h3 { margin: 0 20px 12px; font-size: 13px; color: #febd69; font-weight: 700; }
+.ad-side button { width: 100%; display: flex; align-items: center; gap: 10px; padding: 12px 20px; background: none; border: 0; border-left: 4px solid transparent; color: #dde3ea; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; text-align: left; }
+.ad-side button:hover { background: #37475a; }
+.ad-side button.active { background: #37475a; border-left-color: #febd69; color: #fff; }
+.ad-main { padding: 16px; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.ad-top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+.ad-top h1 { margin: 0; font-size: 24px; }
+.ad-top p { margin: 2px 0 0; color: #565959; font-size: 14px; }
+.ad-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.ad-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.ad-stat { background: #fff; border-radius: 6px; padding: 16px; display: flex; gap: 14px; align-items: center; border-bottom: 3px solid var(--c); }
+.ad-stat .ico { width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; background: color-mix(in srgb, var(--c) 14%, #fff); color: var(--c); }
+.ad-stat small { display: block; color: #565959; font-size: 13px; }
+.ad-stat strong { font-size: 24px; }
+.ad-two { display: grid; grid-template-columns: 2fr 1fr; gap: 12px; }
+.bar-row { display: grid; grid-template-columns: 130px 1fr 30px; gap: 12px; align-items: center; margin-top: 10px; font-size: 14px; }
+.bar { height: 8px; background: #edf0f0; border-radius: 4px; overflow: hidden; }
+.bar i { display: block; height: 100%; background: #007185; border-radius: 4px; }
+.restock-row { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px solid #eee; font-size: 14px; }
+.tools { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-bottom: 12px; }
+.tools .search { flex: 1; min-width: 220px; display: flex; align-items: center; gap: 6px; border: 1px solid #888c8c; border-radius: 8px; padding: 0 10px; }
+.tools .search input { flex: 1; border: 0; outline: 0; padding: 10px 0; font: inherit; }
+.chips { display: flex; gap: 6px; flex-wrap: wrap; }
+.chip { border: 1px solid #d5d9d9; background: #fff; border-radius: 16px; padding: 5px 12px; font: inherit; font-size: 13px; cursor: pointer; }
+.chip.active { background: #232f3e; color: #fff; border-color: #232f3e; }
+.table-wrap { overflow-x: auto; }
+.tbl { width: 100%; border-collapse: collapse; min-width: 760px; font-size: 14px; }
+.tbl th { text-align: left; background: #f0f2f2; padding: 10px 12px; font-size: 13px; border-bottom: 1px solid #d5d9d9; }
+.tbl td { padding: 10px 12px; border-bottom: 1px solid #eee; vertical-align: middle; }
+.tbl tr:hover td { background: #fafbfb; }
+.tbl img { width: 48px; height: 48px; object-fit: cover; border-radius: 6px; background: #f7f8f8; }
+.pcell { display: flex; align-items: center; gap: 12px; }
+.pcell b { display: block; max-width: 260px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pcell small { color: #565959; }
+.tbl select { padding: 6px 8px; border: 1px solid #888c8c; border-radius: 8px; font: inherit; font-size: 13px; background: #f0f2f2; }
+.stock-ok { color: #067d62; font-weight: 600; } .stock-low { color: #b12704; font-weight: 600; }
+
+/* Tracking */
+.tk-inner { max-width: 1100px; margin: 0 auto; padding: 12px; display: flex; flex-direction: column; gap: 12px; }
+.tk-crumb { font-size: 13px; color: #565959; }
+.tk-search { display: flex; gap: 10px; }
+.tk-search input { flex: 1; border: 1px solid #888c8c; border-radius: 8px; padding: 11px 14px; font: inherit; }
+.tk-search input:focus { outline: 2px solid #007185; border-color: #007185; }
+.tk-error { background: #fde8e6; color: #b12704; border-radius: 6px; padding: 12px 16px; font-weight: 600; }
+.tk-head { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; align-items: center; }
+.tk-head h1 { margin: 0; font-size: 20px; }
+.tk-head p { margin: 2px 0 0; color: #565959; font-size: 14px; }
+.tk-layout { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 12px; align-items: start; }
+.tk-product { display: flex; gap: 16px; padding-bottom: 16px; margin-bottom: 20px; border-bottom: 1px solid #eee; }
+.tk-product img { width: 100px; height: 100px; object-fit: cover; border-radius: 8px; background: #f7f8f8; }
+.tk-product h3 { margin: 0 0 4px; font-size: 17px; }
+.tk-product p { margin: 2px 0; color: #565959; font-size: 14px; }
+.tk-product .price { color: #0f1111; font-size: 20px; font-weight: 700; margin-top: 6px; }
+.track { display: grid; grid-template-columns: repeat(5, 1fr); }
+.track li { list-style: none; position: relative; text-align: center; font-size: 13px; color: #767676; padding-top: 34px; }
+.track li::before { content: ''; position: absolute; top: 9px; left: -50%; width: 100%; height: 4px; background: #d5d9d9; }
+.track li:first-child::before { display: none; }
+.track li::after { content: ''; position: absolute; top: 0; left: calc(50% - 11px); width: 22px; height: 22px; border-radius: 50%; background: #d5d9d9; box-sizing: border-box; }
+.track li.done { color: #0f1111; font-weight: 600; }
+.track li.done::before { background: #26a541; }
+.track li.done::after { background: #26a541; box-shadow: inset 0 0 0 5px #26a541, inset 0 0 0 11px #fff; box-shadow: none; content: '\2713'; color: #fff; font-size: 13px; line-height: 22px; font-weight: 700; }
+.track li.now::after { box-shadow: 0 0 0 5px rgba(38,165,65,.25); }
+.track ul { padding: 0; margin: 0; }
+.tk-cancel { background: #fde8e6; color: #b12704; border-radius: 6px; padding: 14px 16px; font-weight: 600; }
+.tk-side h2 { font-size: 15px; color: #565959; }
+.tk-side p { margin: 3px 0; font-size: 14px; }
+.price-row { display: flex; justify-content: space-between; font-size: 14px; padding: 5px 0; }
+.price-row.total { border-top: 1px dashed #bbb; margin-top: 6px; padding-top: 10px; font-weight: 700; font-size: 16px; }
+.free { color: #067d62; font-weight: 600; }
+
+@media (max-width: 1000px) { .ad-stats { grid-template-columns: 1fr 1fr; } .ad-two, .tk-layout { grid-template-columns: 1fr; } }
+@media (max-width: 800px) {
+    .ad { grid-template-columns: 1fr; }
+    .ad-side { position: static; min-height: 0; display: flex; padding: 0; overflow-x: auto; }
+    .ad-side h3 { display: none; }
+    .ad-side button { width: auto; border-left: 0; border-bottom: 3px solid transparent; white-space: nowrap; }
+    .ad-side button.active { border-bottom-color: #febd69; }
+    .track { grid-template-columns: 1fr; gap: 0; }
+    .track li { text-align: left; padding: 0 0 26px 38px; }
+    .track li::before { top: -22px; left: 9px; width: 4px; height: 100%; }
+    .track li::after { left: 0; top: 0; }
+    .tk-search { flex-direction: column; }
+}

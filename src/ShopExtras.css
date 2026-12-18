@@ -1,0 +1,58 @@
+/* Product card additions */
+.se-card-image { position: relative; cursor: pointer; }
+.se-heart { position: absolute; top: 8px; right: 8px; width: 34px; height: 34px; border-radius: 50%; border: 0; background: #fff; box-shadow: 0 1px 4px rgba(0,0,0,.25); cursor: pointer; display: grid; place-items: center; color: #777; z-index: 1; }
+.se-heart.on { color: #e91e63; }
+.se-card-body h3 { cursor: pointer; }
+.se-card-body h3:hover { color: #c45500; }
+.se-actions { margin-top: auto; display: flex; flex-direction: column; gap: 6px; }
+.se-actions .se-buy { margin-top: 0; }
+.se-add { display: flex; align-items: center; justify-content: center; gap: 4px; background: #ffa41c; border: 0; border-radius: 20px; padding: 9px; font-weight: 700; cursor: pointer; color: #111; }
+.se-add:hover { background: #fa8900; }
+.se-add:disabled { background: #ddd; color: #777; cursor: not-allowed; }
+.se-wish-filter { display: flex; align-items: center; gap: 6px; }
+
+/* Floating cart button */
+.se-fab { position: fixed; right: 20px; bottom: 20px; z-index: 1200; display: flex; align-items: center; gap: 8px; background: #131921; color: #fff; border: 0; border-radius: 28px; padding: 12px 20px; font: inherit; font-weight: 700; cursor: pointer; box-shadow: 0 4px 14px rgba(0,0,0,.35); }
+.se-fab b { background: #febd69; color: #131921; border-radius: 12px; min-width: 22px; padding: 1px 7px; text-align: center; font-size: 13px; }
+
+/* Cart drawer */
+.se-cart { width: min(440px, 100vw); display: flex; flex-direction: column; height: 100%; }
+.se-cart-head { display: flex; justify-content: space-between; align-items: center; padding: 14px 18px; background: #232f3e; color: #fff; }
+.se-cart-head h2 { margin: 0; font-size: 18px; }
+.se-cart-head button { background: none; border: 0; color: #fff; cursor: pointer; display: grid; }
+.se-cart-body { flex: 1; overflow-y: auto; padding: 14px 18px; }
+.se-line { display: flex; gap: 12px; padding: 12px 0; border-bottom: 1px solid #eee; }
+.se-line img { width: 72px; height: 72px; object-fit: cover; border-radius: 6px; background: #f7f8f8; }
+.se-line-info { flex: 1; min-width: 0; }
+.se-line-info p { margin: 0; }
+.se-line-name { font-weight: 600; font-size: 14px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.se-line-price { font-weight: 700; margin: 2px 0 6px !important; }
+.se-qty { display: inline-flex; align-items: center; border: 1px solid #d5d9d9; border-radius: 8px; overflow: hidden; }
+.se-qty button { border: 0; background: #f0f2f2; width: 30px; height: 30px; cursor: pointer; display: grid; place-items: center; }
+.se-qty span { min-width: 32px; text-align: center; font-weight: 600; }
+.se-remove { background: none; border: 0; color: #007185; cursor: pointer; font: inherit; font-size: 13px; margin-left: 12px; }
+.se-cart-foot { padding: 14px 18px; border-top: 1px solid #ddd; background: #fafafa; display: flex; flex-direction: column; gap: 10px; }
+.se-sum { display: flex; justify-content: space-between; font-size: 14px; }
+.se-sum.total { font-size: 18px; font-weight: 700; }
+.se-free { color: #067d62; font-weight: 600; }
+.se-cart-empty { text-align: center; color: #666; padding: 60px 10px; }
+
+/* Quick view */
+.se-detail { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.se-detail img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 8px; background: #f7f8f8; }
+.se-detail .se-price { font-size: 28px; font-weight: 700; margin: 8px 0; }
+.se-detail-actions { display: flex; gap: 8px; margin-top: 18px; flex-wrap: wrap; }
+.se-detail-actions button { flex: 1; min-width: 130px; }
+.se-detail-actions .se-buy, .se-detail-actions .se-add { margin-top: 0; padding: 11px; }
+
+/* Recently viewed + show more */
+.se-recent { margin-top: 20px; padding-top: 16px; border-top: 1px solid #eee; }
+.se-recent h2 { margin: 0 0 10px; font-size: 18px; }
+.se-recent-row { display: flex; gap: 12px; overflow-x: auto; }
+.se-recent-item { flex: 0 0 130px; cursor: pointer; font-size: 13px; }
+.se-recent-item img { width: 130px; height: 130px; object-fit: cover; border-radius: 8px; background: #f7f8f8; }
+.se-recent-item p { margin: 4px 0 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.se-more { display: block; margin: 20px auto 0; background: #fff; border: 1px solid #d5d9d9; border-radius: 20px; padding: 10px 32px; font: inherit; font-weight: 700; cursor: pointer; }
+.se-more:hover { background: #f7fafa; }
+
+@media (max-width: 800px) { .se-detail { grid-template-columns: 1fr; } .se-fab { right: 12px; bottom: 12px; } }

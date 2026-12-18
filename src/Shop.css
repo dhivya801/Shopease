@@ -1,0 +1,81 @@
+/* Header */
+.se-header { background: #131921; color: #fff; position: sticky; top: 0; z-index: 1100; }
+.se-header-inner { max-width: 1440px; margin: 0 auto; padding: 10px 16px; display: flex; align-items: center; gap: 24px; }
+.se-header button { font: inherit; cursor: pointer; background: none; border: 1px solid transparent; color: #fff; }
+.se-logo { display: flex; align-items: center; gap: 6px; font-size: 22px !important; font-weight: 800 !important; }
+.se-logo svg { color: #febd69; }
+.se-search { flex: 1; display: flex; background: #fff; border-radius: 8px; overflow: hidden; }
+.se-search input { flex: 1; min-width: 0; border: 0; outline: 0; padding: 11px 14px; font-size: 15px; }
+.se-header .se-search button { background: #febd69; color: #131921; padding: 0 18px; display: flex; align-items: center; }
+.se-nav { display: flex; gap: 4px; }
+.se-header .se-nav button { display: flex; align-items: center; gap: 6px; padding: 8px 10px; border-radius: 4px; font-size: 14px; font-weight: 600; }
+.se-header .se-nav button:hover, .se-header .se-nav button.active { border-color: #fff; }
+
+/* Page */
+.se-shop { background: #eaeded; padding: 12px; min-height: 80vh; }
+.se-shop > * { max-width: 1416px; margin-left: auto !important; margin-right: auto !important; }
+
+/* Category strip */
+.se-categories { display: flex; gap: 28px; justify-content: safe center; overflow-x: auto; background: #fff; padding: 14px; border-radius: 6px; }
+.se-category { background: none; border: 0; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 6px; font: inherit; font-size: 13px; font-weight: 600; color: #222; flex-shrink: 0; }
+.se-category img { width: 62px; height: 62px; border-radius: 50%; object-fit: cover; border: 3px solid transparent; }
+.se-category.active { color: #007185; }
+.se-category.active img { border-color: #007185; }
+
+/* Banner */
+.se-banner { margin-top: 12px; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: stretch; background: linear-gradient(100deg, #172337, #2874f0); color: #fff; border-radius: 6px; overflow: hidden; }
+.se-banner > div { padding: 30px 36px; }
+.se-banner h1 { margin: 4px 0 8px; font-size: 32px; }
+.se-banner p { margin: 0 0 6px; }
+.se-banner-tag { color: #ffd814; font-weight: 700; font-size: 13px; }
+.se-banner button { margin-top: 10px; background: #ffd814; color: #111; border: 0; border-radius: 20px; padding: 10px 26px; font-weight: 700; cursor: pointer; }
+.se-banner > img { width: 40%; height: 220px; object-fit: cover; }
+
+/* Layout */
+.se-layout { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 12px; align-items: start; scroll-margin-top: 80px; }
+.se-filters { background: #fff; border-radius: 6px; padding: 16px; display: flex; flex-direction: column; gap: 18px; position: sticky; top: 76px; }
+.se-filters-head { display: flex; justify-content: space-between; align-items: center; }
+.se-filters-head h2 { margin: 0; font-size: 18px; }
+.se-filters-head button { background: none; border: 0; color: #2874f0; font-weight: 700; cursor: pointer; }
+.se-results { background: #fff; border-radius: 6px; padding: 16px; }
+.se-results-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 16px; }
+.se-results-head h2 { margin: 0; font-size: 20px; }
+.se-results-head h2 span { font-size: 14px; font-weight: 400; color: #666; }
+
+/* Product grid: every card is the same size */
+.se-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); grid-auto-rows: 1fr; gap: 12px; }
+.se-card { display: flex; flex-direction: column; border: 1px solid #e3e6e6; border-radius: 8px; overflow: hidden; background: #fff; transition: box-shadow .2s, transform .2s; }
+.se-card:hover { box-shadow: 0 6px 18px rgba(0,0,0,.14); transform: translateY(-3px); }
+.se-card-image { aspect-ratio: 1 / 1; background: #f7f8f8; overflow: hidden; }
+.se-card-image img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.se-card-body { display: flex; flex-direction: column; flex: 1; padding: 12px; }
+.se-card-body p { margin: 0; }
+.se-card-category { font-size: 11px; color: #777; text-transform: uppercase; letter-spacing: .5px; }
+.se-card-body h3 { margin: 4px 0; font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: #111; }
+.se-card-description { font-size: 13px; line-height: 18px; height: 36px; color: #565959; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+.se-card-body .se-price { margin: 8px 0 2px; font-size: 21px; font-weight: 700; color: #111; }
+.se-card-body .se-stock { font-size: 13px; color: #067d62; margin-bottom: 10px; }
+.se-card-body .se-stock.low { color: #b12704; }
+.se-buy { margin-top: auto; display: flex; align-items: center; justify-content: center; gap: 4px; background: #ffd814; border: 0; border-radius: 20px; padding: 9px; font-weight: 700; cursor: pointer; color: #111; }
+.se-buy:hover { background: #f7ca00; }
+.se-buy:disabled { background: #ddd; color: #777; cursor: not-allowed; }
+
+.se-message { text-align: center; padding: 40px 10px; color: #666; }
+.se-error { color: #b12704; }
+.se-selected { display: flex; gap: 14px; align-items: center; margin-bottom: 20px; }
+.se-selected img { width: 90px; height: 90px; object-fit: cover; border-radius: 8px; }
+
+/* Responsive */
+@media (max-width: 1300px) { .se-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (max-width: 1050px) { .se-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 800px) {
+    .se-header-inner { flex-wrap: wrap; gap: 8px; justify-content: space-between; }
+    .se-search { order: 3; flex-basis: 100%; }
+    .se-header .se-nav button span { display: none; }
+    .se-layout { grid-template-columns: 1fr; }
+    .se-filters { position: static; }
+    .se-banner > img { display: none; }
+    .se-banner h1 { font-size: 24px; }
+    .se-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 420px) { .se-results, .se-banner > div { padding: 12px; } .se-grid { gap: 8px; } .se-card-body { padding: 8px; } }
